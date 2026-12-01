@@ -1,0 +1,654 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#15191d"><meta name="description" content="Ветеринарный калькулятор инфузии с постоянной скоростью"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAACJElEQVR4nO3cuw3CQBBAQYxowYEDF0I1SBSGRDW0RQNEPMsfmCngtMHTZnvDOM0n+NZ56wE4NgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRXLYeYEv313Oppx7X21JPHYsNRCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIhnGat57hswV/f/oN+/zDygYiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJPs9LFzBgreL+7z6W4ENRCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBI/vqDKTobiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiOQNS/ILqzrLavEAAAAASUVORK5CYII="><style>:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#eef3f5;background:#101417;font-synthesis:none;--muted:#a0adb4;--accent:#77e0be}*{box-sizing:border-box}body{margin:0}main{max-width:520px;margin:0 auto;padding: max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand{display:flex;gap:12px;align-items:center}.mark{display:grid;place-items:center;background:#223b35;color:var(--accent);border:1px solid #37594d;border-radius:14px;width:44px;height:44px;font-size:32px}h1{font-size:25px;letter-spacing:-1px;margin:0}h1 span{color:#708088;font-weight:400}header p{font-size:12px;color:var(--muted);margin:3px 0 0}.badge{font-size:11px;color:var(--muted);border:1px solid #303b41;border-radius:20px;padding:5px 9px}.mode{display:flex;padding:4px;background:#1b2227;border:1px solid #293239;border-radius:13px;margin-bottom:15px}.mode button{flex:1;font-size:12px;min-height:44px;background:none;border:0;border-radius:9px;color:var(--muted);font-weight:600;padding:7px}.mode button[aria-pressed=true]{color:var(--accent);background:#2a3836}button,select,input{font:inherit}button,select{cursor:pointer}label{display:flex;justify-content:space-between;gap:5px;font-size:12px;color:var(--muted);margin-bottom:5px;flex-wrap:wrap}label span{font-size:11px}select,input[type=text]{width:100%;min-width:0;min-height:44px;border-radius:9px;border:1px solid #364149;background:#20282e;color:#f5f8fa;padding:9px 10px;font-size:16px}select{padding-right:26px}input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.weight-row{margin:11px 0}.weight-row input{font-weight:600}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid>div{min-width:0}.component{margin-bottom:11px}h2{font-size:12px;font-weight:600;color:#d4dfdf;margin:0 0 6px}.common{margin-top:5px}.hint{color:#8d9aa1;font-size:11px;margin:8px 0 12px}.result{background:linear-gradient(135deg,#1d342e,#1b2928);border:1px solid #355c4d;border-radius:14px;padding:14px}.result-top{display:flex;justify-content:space-between;color:#96c2b1;font-size:10px;letter-spacing:1.5px;margin-bottom:9px}.dot{background:var(--accent);width:6px;height:6px;border-radius:50%}.volume-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}.volume-row>span{font-size:13px;max-width:60%;overflow-wrap:anywhere}.volume-row strong{font-size:30px;letter-spacing:-1px;font-variant-numeric:tabular-nums;white-space:nowrap}.volume-row small{font-size:13px;font-weight:400;letter-spacing:0;color:#b2cec1}.stats{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid #365047;padding-top:10px;margin-top:10px}.stats div{display:flex;flex-direction:column;gap:4px}.stats span{font-size:10px;color:#a8bdb4}.stats b{font-size:13px;font-weight:600}.copy{width:100%;min-height:44px;border:0;border-radius:10px;background:var(--accent);color:#102d23;font-size:14px;font-weight:650;display:flex;justify-content:center;gap:20px;align-items:center;margin-top:10px}.copy:disabled{background:#2d3b38;color:#87948f;cursor:default}#copy-status{font-size:11px;color:var(--accent);margin:0;text-align:center}#copy-status:not(:empty){margin-top:5px}details{margin-top:11px;color:var(--muted);font-size:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}summary:before{content:'ⓘ';color:#91a4ad}.reference{font-size:12px;line-height:1.6;background:#1b2227;padding:2px 12px;border-radius:10px}footer{text-align:center;font-size:10px;color:#697b83;margin-top:5px}.error-text,.calculation-error{color:#ffb0a0;font-size:13px}.error-text:empty{display:none}.warning{color:#f2cf86;font-size:12px;line-height:1.4;margin-bottom:0}.combo-label{font-size:13px;color:#c0d4cc}.check{min-height:44px;align-items:center;justify-content:flex-start;margin:0}.check input{width:20px;height:20px;accent-color:var(--accent)}[hidden]{display:none!important}@media(min-width:700px){main{margin-top:32px;background:#151b1f;border:1px solid #2a3339;border-radius:22px;padding:26px}}@media(max-width:360px){main{padding-left:12px;padding-right:12px}.mode button{font-size:11px}.volume-row strong{font-size:26px}}@media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
+/* Уплотняем смесь, сохраняя высоту каждого интерактивного элемента ≥ 44 px. */
+.combined main{padding-top:max(10px,env(safe-area-inset-top))}.combined header{margin-bottom:8px}.combined .mark{width:36px;height:36px}.combined header p{display:none}.combined .mode{margin-bottom:8px}.combined .combo-label{font-size:11px}.combined .weight-row{margin:4px 0 7px}.combined .component{margin-bottom:6px}.combined h2{margin-bottom:3px;font-size:11px}.combined label{font-size:11px;margin-bottom:3px}.combined label span{font-size:10px}.combined select,.combined input[type=text]{padding-top:7px;padding-bottom:7px}.combined .hint{margin:5px 0 7px;font-size:10px}.combined .result{padding:10px 12px}.combined .result-top{margin-bottom:5px}.combined .volume-row{margin-bottom:3px}.combined .volume-row strong{font-size:24px}.combined .volume-row>span{font-size:11px}.combined .stats{padding-top:7px;margin-top:6px;gap:7px}.combined .stats span{font-size:9px}.combined .stats b{font-size:12px}.combined details{margin-top:2px}.combined .copy{margin-top:7px}.combined footer{margin-top:0}
+
+#calculation-details{margin-top:10px}#calculation-steps{padding:10px 13px;line-height:1.55}#calculation-steps p{margin:0 0 10px;overflow-wrap:anywhere}#calculation-steps p:last-child{margin-bottom:0}.step-title{font-weight:700;color:#e8f4ef}.step-note{color:#f2cf86}
+
+/* Формула-дробь с горизонтальной чертой, без изменения основного интерфейса */
+.equation-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:7px 0 11px;margin:5px 0 9px}.equation{display:flex;align-items:center;justify-content:flex-start;gap:8px;white-space:nowrap;width:max-content;min-width:100%;font-size:clamp(12px,3.4vw,16px);font-variant-numeric:tabular-nums;color:#eef3f5}.math-frac{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;line-height:1.45}.math-num{padding:0 7px 5px;border-bottom:1.5px solid #eef3f5}.math-den{padding:5px 7px 0}#calculation-steps .equation-scroll{scrollbar-width:thin}
+
+.topnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}.topnav button{background:#1b252a;color:#b6c4c8;border:1px solid #33434a;border-radius:12px;padding:10px 2px;min-height:53px;font-size:13px;font-weight:700}.topnav button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#223531}.topnav button .ic{display:block;font-size:17px;margin-bottom:3px}.panel{display:none}.panel.active{display:block}.orange{--accent:#eab16a}.blue{--accent:#91b9f9}.orange .result{background:#352b20;border-color:#725535}.blue .result{background:#222d3e;border-color:#405b80}.newpanel h2{font-size:17px;margin:12px 0}.newpanel .result strong{font-size:19px}.newpanel .note{font-size:12px;line-height:1.5;color:#f2cf86;margin:10px 0}.newpanel .weight-row{margin:8px 0}.newpanel .small{font-size:12px;color:#a2b0b9}.newpanel input[type=text]{width:100%}.newpanel .result p{margin:7px 0}.newpanel .result .key{color:#c1ced1}.newpanel .status{border:1px solid #735f42;padding:10px;border-radius:10px;color:#f2cf86;font-size:12px;margin:12px 0}.newpanel select:disabled{opacity:.65}
+.pep-ratio-box{padding:9px 0 3px}.pep-ratio-heading,.pep-ratio-labels{display:flex;justify-content:space-between;align-items:center;gap:12px}.pep-ratio-heading label{margin:0}.pep-ratio-heading strong{font-size:19px;color:#91b9f9}.pep-ratio-box input[type=range]{display:block;width:100%;height:32px;margin:6px 0 3px;accent-color:#55cdb6;cursor:pointer}.pep-ratio-bar{height:9px;border-radius:100px;overflow:hidden;display:flex;background:#e9a34c}.pep-ratio-bar #pep-ratio-fill{display:block;width:50%;background:#45c7aa}.pep-ratio-bar .pep-ratio-remain{flex:1;background:#eb9c41}.pep-ratio-labels{margin-top:7px;color:#aabac2;font-size:12px}
+
+/* ПЭП: одинаковая вертикальная сетка и короткие подписи. */
+#panel-pep .grid{align-items:stretch;column-gap:10px;row-gap:0}
+#panel-pep .grid>.weight-row{display:flex;flex-direction:column;min-width:0;margin:5px 0 6px}
+#panel-pep .grid>.weight-row>label{min-height:34px;display:flex;align-items:flex-end;line-height:1.2;margin:0 0 4px;overflow-wrap:anywhere}
+#panel-pep .grid>.weight-row>select,#panel-pep .grid>.weight-row>input{height:46px;min-height:46px;max-width:100%;min-width:0;margin:0;font-size:16px}
+#panel-pep .grid>.weight-row>select{white-space:nowrap;text-overflow:ellipsis}
+#panel-pep .weight-row>label{line-height:1.2}
+#panel-pep .aa-help-trigger{display:block;width:calc(50% - 5px);max-width:calc(50% - 5px);font-size:12px;color:#a9caff;border:1px solid #5676a2;background:#26364c;padding:8px 10px;border-radius:8px;margin:2px 0 6px;min-height:38px;white-space:normal;line-height:1.2;text-align:left}
+#panel-pep .aa-help{background:#1b2635;border:1px solid #425c7b;border-radius:12px;padding:12px;margin-bottom:8px}
+#panel-pep .aa-help[hidden]{display:none}
+#panel-pep .aa-help h3{margin:0 0 8px;font-size:15px}
+#panel-pep .aa-dose-big{font-size:25px;font-weight:750;color:#ecf2fb;line-height:1.16;margin:4px 0 7px}
+#panel-pep .aa-help p{font-size:11.5px;line-height:1.38;margin:6px 0}
+#panel-pep .aa-help .aa-tip{border-top:1px solid #3a4a60;padding-top:9px}
+.aa-help .aa-baselines{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:7px 0 8px}.aa-help .aa-baselines b{font-size:12px}.aa-help .aa-sources{font-size:10.5px;color:#a7bad4}
+/* Compact, uniform mobile compounding summary */
+#panel-pep .pep-feed-line{font-size:15px;line-height:1.45;margin:5px 0}#panel-pep .pep-feed-line strong{font-size:17px;letter-spacing:-.15px;font-variant-numeric:tabular-nums}.pep-assembly{margin-top:0;padding:11px 12px;background:#192637;border:1px solid #476280;border-radius:11px;color:#eaf1fb;font-size:12px;line-height:1.38;font-variant-numeric:tabular-nums}
+.pep-assembly-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;font-weight:750;letter-spacing:.3px}
+.pep-assembly-muted{font-size:10.5px;color:#aabed5}
+.pep-assembly-grid{display:grid;grid-template-columns:1fr auto;gap:5px 10px;padding:8px 0;margin-top:8px;border-top:1px solid #34475e}
+.pep-assembly-grid b{text-align:right;white-space:nowrap;font-size:12px}
+.pep-assembly-totals{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0;border-top:1px solid #34475e}
+.pep-assembly-totals>div{min-width:0}
+.pep-assembly-totals small{display:block;color:#aabed5;font-size:10px;margin-bottom:3px}
+.pep-assembly-totals strong{font-size:17px;white-space:nowrap}
+.pep-assembly-syr{border-top:1px solid #34475e;padding-top:7px;font-size:11.5px}
+.pep-assembly-foot{font-size:10.5px;color:#e6bf8e;margin-top:8px;line-height:1.4}
+.pep-assembly-status{font-size:10px;color:#eec18a;letter-spacing:0}
+.fat-dose-big{font-size:23px;font-weight:750;letter-spacing:-.4px;margin:4px 0}.aa-help small{font-size:11px;color:#adc0d6}
+.topnav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 14px}.topnav .navcard{display:flex;align-items:center;gap:14px;padding:16px 14px;border-radius:24px;border:1px solid #31444d;min-height:92px;background:#1a2430;color:#cfe1e6;text-align:left;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}.topnav .navcard .ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;flex:0 0 44px}.topnav .navtext{display:flex;flex-direction:column;gap:2px;min-width:0}.topnav .navtext b{font-size:16px;line-height:1.1}.topnav .navtext small{font-size:11px;line-height:1.2;color:#b3c2c8}.topnav .nav-ips{background:rgba(62,186,156,.16);border-color:rgba(100,226,196,.35)}.topnav .nav-ips .ic{background:rgba(103,234,204,.15);color:#6ff0cd}.topnav .nav-rer{background:rgba(200,118,53,.16);border-color:rgba(237,163,98,.35)}.topnav .nav-rer .ic{background:rgba(245,173,105,.14);color:#ffb561}.topnav .nav-pep{background:rgba(92,125,207,.14);border-color:rgba(138,169,249,.34)}.topnav .nav-pep .ic{background:rgba(152,183,255,.14);color:#98b7ff}.topnav .navcard[aria-pressed="true"]{box-shadow:0 0 0 2px rgba(132,243,221,.18),0 10px 24px rgba(0,0,0,.22)}.topnav .nav-ips[aria-pressed="true"]{background:rgba(62,186,156,.28);border-color:#62e2c4}.topnav .nav-rer[aria-pressed="true"]{background:rgba(200,118,53,.28);border-color:#f0a55d}.topnav .nav-pep[aria-pressed="true"]{background:rgba(92,125,207,.24);border-color:#9ab8ff}.topnav .navcard[aria-pressed="false"]{opacity:.92}.topnav .navcard[aria-pressed="false"] .navtext small{opacity:.9}
+@media (max-width:700px){.topnav{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.topnav .navcard{min-height:78px;padding:8px 4px;border-radius:14px;gap:5px;flex-direction:column;justify-content:center;text-align:center}.topnav .navcard .ic{width:25px;height:26px;flex:0 0 26px;border-radius:6px;font-size:23px}.topnav .navtext{align-items:center;gap:1px;width:100%}.topnav .navtext b{font-size:13px;white-space:nowrap}.topnav .navtext small{font-size:9px;line-height:1.1;white-space:normal}}
+#pep-food-fields{display:grid;grid-template-columns:1fr;gap:2px}#pep-food-fields .weight-row{margin:4px 0 6px}@media (min-width:680px){#pep-food-fields{grid-template-columns:1fr 1fr;column-gap:10px}}@media(max-width:370px){.topnav .navtext small{font-size:8px}.topnav .navtext b{font-size:12px}}
+#panel-pep .field-label-with-help{display:block;min-height:auto;margin-bottom:4px}#panel-pep .field-label-with-help label{margin:0;min-height:0;display:block;line-height:1.2}#panel-pep .field-help-link{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:0;border:none;background:transparent;color:#78b2ff;font-size:13px;line-height:1.25;cursor:pointer;text-align:left}.field-help-link .book{font-size:18px;line-height:1}.field-help-link .chev{font-size:16px;line-height:1;transition:transform .18s ease}.field-help-link[aria-expanded="true"] .chev{transform:rotate(180deg)}#panel-pep .grid>.weight-row>.field-label-with-help+select,#panel-pep .grid>.weight-row>.field-label-with-help+input{margin-top:0}
+
+.pep-assembly-osm{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-top:1px solid #344761;margin-top:8px;padding-top:9px;font-size:12px;color:#adbecf}.pep-assembly-osm strong{font-size:16px;color:#edf4fc;white-space:nowrap;font-variant-numeric:tabular-nums}.pep-osm-warning{font-size:12px;line-height:1.3;color:#ffc07b;font-weight:700;padding:6px 0}.pep-osm-hint{font-size:10.5px;line-height:1.3;color:#a9b6c4;padding:5px 0}.pep-assembly-osm + .pep-assembly-syr{margin-top:6px}
+
+/* Keep controls aligned even when labels wrap to two lines. */
+#panel-pep .grid>.weight-row>label,#panel-pep .grid>.weight-row>.field-label-with-help{box-sizing:border-box;display:flex;align-items:flex-end;height:44px;min-height:44px;margin:0 0 5px;padding:0;line-height:1.2}
+#panel-pep .grid>.weight-row>.field-label-with-help label{display:block;min-height:0;margin:0;line-height:1.2}
+/* Shared help rows outside the 2-column input grids avoid uneven select vertical alignment. */
+#panel-pep .help-link-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;margin:-1px 0 10px;min-width:0}
+#panel-pep .help-link-row .field-help-link{display:inline-flex;align-items:center;justify-self:start;gap:6px;max-width:100%;min-height:34px;margin:0;padding:1px 0;border:0;background:transparent;color:#78b2ff;font-size:13px;line-height:1.2;white-space:nowrap}
+#panel-pep .help-aa .field-help-link{grid-column:2}
+#panel-pep .help-fat .field-help-link{grid-column:1}
+#panel-pep .help-link-row .book{font-size:17px}
+#panel-pep .grid>.weight-row{margin-top:5px;margin-bottom:5px}
+#panel-pep .help-link-row + .aa-help{margin-top:2px}
+
+.pep-protein-summary{margin:12px 0;border-top:1px solid #41516a;padding-top:10px;font-size:14px;line-height:1.5;color:#e1e8f2}.pep-protein-title{font-weight:700;margin-bottom:5px}.pep-protein-summary b{font-variant-numeric:tabular-nums}.pep-protein-summary small{font-size:11px;color:#b0bdcb}.pep-protein-caveat{font-size:11px;line-height:1.35;color:#b6c1d4;margin-top:6px}
+#panel-pep .pep-safety-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px 0;border-top:1px solid #36455a;font-size:12px}#panel-pep .pep-safety-metrics div{display:flex;flex-direction:column;gap:4px}#panel-pep .pep-safety-metrics b{font-size:14px;color:#e8f0ff}#panel-pep .pep-safety-warning{font-size:12px;color:#ffce81;line-height:1.35;margin:6px 0}#panel-pep .pep-safety-note{font-size:11px;color:#9caebf;line-height:1.35;margin:5px 0 8px}
+</style><title>ИПС · ветеринарный калькулятор</title><style>.site-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.site-brand{display:flex;align-items:center;gap:10px;min-width:0}.site-plus{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;background:#234038;color:#74e1c2;border:1px solid #385e51;border-radius:13px;font-size:28px;font-weight:300}.site-words{min-width:0}.site-name{font-size:clamp(17px,4.8vw,25px);letter-spacing:-.7px;white-space:nowrap;line-height:1.2}.site-name b{font-weight:750}.site-name span{color:#8997a1;font-weight:400}.site-sub{color:#9caab4;font-size:11px;margin-top:3px}.site-current{flex:0 0 auto;border:1px solid #35434a;border-radius:22px;padding:6px 9px;font-size:10px;white-space:nowrap;color:#c5d0d6}@media(max-width:360px){.site-plus{width:34px;height:34px;flex-basis:34px;font-size:22px}.site-brand{gap:6px}.site-name{font-size:16px}.site-current{font-size:9px;padding:5px 7px}}</style><style>
+.topnav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.topnav .navcard{min-width:0;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:8px 2px;border-radius:14px;gap:5px}
+.topnav .navcard .ic{width:28px;height:28px;flex:0 0 28px;border-radius:8px;font-size:20px}
+.topnav .navtext{width:100%;align-items:center}.topnav .navtext b{font-size:13px}.topnav .navtext small{font-size:10px;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
+.topnav .nav-k .ic,.topnav .nav-k{color:#c4a4f5;background:#2b2339}.topnav .nav-k[aria-pressed=true]{background:#372b48;border-color:#c4a4f5}
+#panel-k{--accent:#c4a4f5;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#panel-k .mode button[aria-pressed=true]{background:#372b48}
+.kg,.kstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+.kf{display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:7px;min-width:0}
+#panel-k .k-dose-help{grid-column:1 / -1;margin:-7px 0 2px;min-width:0}
+#panel-k .k-dose-help summary{display:inline-flex;min-height:44px;gap:6px;color:#c4a4f5;font-size:13px;line-height:1.25}
+#panel-k .k-dose-help summary:before{content:none}
+#panel-k .k-dose-help .k-chevron{transition:transform .15s}
+#panel-k .k-dose-help[open] .k-chevron{transform:rotate(180deg)}
+#panel-k .k-dose-help .reference{padding:2px 12px;overflow-wrap:anywhere}
+#panel-k .kf label{font-size:12px}#panel-k .kf input,#panel-k select{height:46px;font-size:16px;color:#eef3f5}
+#panel-k .result{background:#2b2339;border:1px solid #594674;color:#f4edff;border-radius:14px;padding:14px;margin:10px 0}
+#panel-k .result-top,#panel-k small,#panel-k .kstats span{color:#b4a7c7}
+#panel-k .volume-row strong{font-size:29px;white-space:normal}
+.kstats span,.kstats b{display:block}.kstats span{font-size:11px}.kstats b{font-size:14px}
+.kbar{height:7px;background:#61566c;border-radius:8px;position:relative;margin:10px 0 14px}
+.kbar i{position:absolute;height:100%;background:#c4a4f5;border-radius:4px}.kbar em{position:absolute;height:13px;width:3px;background:white;top:-3px;transform:translateX(-50%)}
+#panel-k .copy:enabled{background:#c4a4f5;color:#261a36}
+.kwarn,.kerror,.kgood,.k-limits{font-size:13px;line-height:1.5}.k-limits{color:#a0adb4}.kwarn{color:#f2bc78}.kerror{color:#ff9d92}.kgood{color:#77c4a5}
+#panel-k .kcheck{display:flex;align-items:center;flex-wrap:nowrap;justify-content:flex-start;min-height:44px}.kcheck input{flex:none;accent-color:#c4a4f5}
+#panel-k a{color:#c4a4f5}#panel-k th,#panel-k td{text-align:left;padding:3px 6px}.kfrac{display:inline-grid;vertical-align:middle;text-align:center}.kfrac span:first-child{border-bottom:1px solid}
+</style><script>try{document.documentElement.dataset.theme=localStorage.getItem("vet-calc-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<style id="redesign">
+:root {--page:#11171b;--surface:#172025;--field:#202a30;--text:#edf2f2;--muted:#bbc8cb;--edge:#425257;--accent:#70cdb8;--result:#1c302d;--actiontext:#102d27;--warning:#ffd28a;--error:#ffb4a9;--good:#96e0c0;color-scheme:dark;background:var(--page);color:var(--text)}
+:root[data-theme=light] {--page:#eef1ef;--surface:#f9fbfa;--field:#fff;--text:#202c2d;--muted:#455c59;--edge:#a9bab4;--accent:#28685f;--result:#e0ece7;--actiontext:#fff;--warning:#704200;--error:#a12219;--good:#176244;color-scheme:light}
+body{background:var(--page);color:var(--text)}
+@media(min-width:700px){main{background:var(--surface);border-color:var(--edge)}}
+.site-sub,.site-current{display:none!important}.site-plus{background:var(--result);color:var(--accent);border-color:var(--edge);border-radius:8px}.site-name span{color:var(--muted)}
+.theme-toggle{min-height:44px;border:1px solid var(--edge);border-radius:8px;padding:8px 10px;background:var(--field);color:var(--text);font-size:13px;font-weight:600;white-space:nowrap}
+.topnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:6px 0 15px;border-bottom:1px solid var(--edge)}
+.topnav .navcard,.topnav .navcard[aria-pressed=true],.topnav .navcard[aria-pressed=false],.topnav .nav-k{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 2px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);box-shadow:none;opacity:1}
+.topnav .navcard[aria-pressed=true]{border-bottom-color:var(--accent);color:var(--accent);background:transparent}.topnav .navcard .ic,.topnav .navtext small{display:none}.topnav .navtext b{font-size:13px}.topnav .navtext{display:block;width:auto}
+.orange,.blue,#panel-k{--accent:var(--theme-accent,#70cdb8)}:root[data-theme=light] .orange,:root[data-theme=light] .blue,:root[data-theme=light] #panel-k{--theme-accent:#28685f}
+label,label span,#panel-k .kf label,.combined label,.combined label span{font-size:14px;color:var(--muted)}
+select,input[type=text],#panel-k .kf input,#panel-k select{background:var(--field);color:var(--text);border-color:var(--edge)}
+input::placeholder{color:var(--muted);opacity:.85} h2,.newpanel h2,.combo-label{color:var(--text)}
+.mode{background:var(--field);border-color:var(--edge)}.mode button{color:var(--muted);font-size:13px}.mode button[aria-pressed=true],#panel-k .mode button[aria-pressed=true]{background:var(--result);color:var(--accent)}
+.result,.orange .result,.blue .result,#panel-k .result{background:var(--result);border:1px solid var(--edge);color:var(--text)}
+.result-top,#panel-k .result-top,.stats span,#panel-k .kstats span,#panel-k small,.newpanel .result .key{color:var(--muted);font-size:12px}.volume-row small{color:var(--text);font-size:16px;font-weight:600}.volume-row>span{font-size:14px}.stats{border-color:var(--edge)}.stats b{font-size:14px}.dot{display:none}
+.copy,#panel-k .copy:enabled{background:var(--accent);color:var(--actiontext)}.copy:disabled{background:var(--field);color:var(--muted);opacity:.7}
+.hint,footer,details,.newpanel .small,.k-limits{color:var(--muted);font-size:13px}.reference,#panel-pep .aa-help,.pep-assembly{background:var(--field);color:var(--text);border-color:var(--edge)}
+.step-title,.equation,.pep-assembly-osm strong,.pep-protein-summary,#panel-pep .aa-dose-big,#panel-pep .pep-safety-metrics b{color:var(--text)}.math-num{border-color:var(--text)}
+.warning,.newpanel .note,.step-note,.kwarn,.pep-assembly-foot,.pep-assembly-status,.pep-osm-warning,#panel-pep .pep-safety-warning{color:var(--warning)}.error-text,.calculation-error,.kerror{color:var(--error)}.kgood{color:var(--good)}
+#panel-k .k-dose-help summary,#panel-k a,#panel-pep .help-link-row .field-help-link,#panel-pep .field-help-link,.pep-ratio-heading strong{color:var(--accent)}
+.pep-assembly-muted,.pep-assembly-totals small,.pep-assembly-osm,.pep-osm-hint,.pep-protein-summary small,.pep-protein-caveat,#panel-pep .pep-safety-note,.aa-help .aa-sources,.aa-help small,.pep-ratio-labels{color:var(--muted)}
+.pep-assembly-grid,.pep-assembly-totals,.pep-assembly-syr,.pep-assembly-osm,.pep-protein-summary,#panel-pep .pep-safety-metrics{border-color:var(--edge)}
+.pep-ratio-box input[type=range],.kcheck input{accent-color:var(--accent)}
+#pep-food-fields{grid-template-columns:1fr!important}#panel-pep .grid>.weight-row>label,#panel-pep .grid>.weight-row>.field-label-with-help{height:auto;min-height:34px}
+#panel-pep .field-help-link .book{display:none}
+:root[data-theme=light] .newpanel .status{color:var(--warning);border-color:#b69158}:root[data-theme=light] .kbar{background:#bdcec7}:root[data-theme=light] .kbar i{background:var(--accent)}
+</style>
+</head><body><main><header class="site-head"><div class="site-brand"><span class="site-plus" aria-hidden="true">＋</span><div class="site-words"><div class="site-name"><b>Вет</b><span> · калькулятор</span></div><div class="site-sub">Ветеринарный калькулятор</div></div></div><span class="site-current" id="current-calculator" hidden>ИПС</span><button type="button" id="theme-toggle" class="theme-toggle" aria-label="Включить светлую тему" aria-pressed="false">☀ Светлая</button></header><nav class="topnav" aria-label="Калькуляторы"><button type="button" class="navcard nav-ips" data-tab="ips" aria-pressed="true"><span class="ic" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 1v3M5 4h14v17H5zM12 21v4c0 1 1 2 3 2" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 13h12v7H6z" fill="currentColor" opacity=".35"/></svg></span><span class="navtext"><b>ИПС</b><small>Инфу&shy;зионная терапия</small></span></button><button type="button" class="navcard nav-rer" data-tab="rer" aria-pressed="false"><span class="ic" aria-hidden="true">◕</span><span class="navtext"><b>RER · ЭП</b><small>Расчёт рациона</small></span></button><button type="button" class="navcard nav-k" data-tab="k" aria-pressed="false"><span class="ic" aria-hidden="true">K⁺</span><span class="navtext"><b>Калий</b><small>Коррекция</small></span></button><button type="button" class="navcard nav-pep" data-tab="pep" aria-pressed="false"><span class="ic" aria-hidden="true">⌬</span><span class="navtext"><b>ПЭП</b><small>Парен&shy;тераль&shy;ное питание</small></span></button></nav><div class="panel active" id="panel-ips">
+
+<div class="mode" role="group" aria-label="Режим расчёта"><button id="single" aria-pressed="true">Одиночная ИПС</button><button id="combo" aria-pressed="false">Комбинированная ИПС</button></div>
+<form id="form" novalidate><div id="drug-choice"><label for="drug">Препарат</label><select id="drug"></select></div>
+<div id="combo-choice" hidden><div class="combo-label">Лидокаин + дексмедетомидин</div><label class="check"><input id="third" type="checkbox"> Добавить Золетил</label></div>
+<div class="weight-row"><label for="weight">Масса пациента <span>кг</span></label><input id="weight" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" aria-describedby="weight-error"><span id="weight-error" class="error-text"></span></div>
+<div id="components"></div>
+<div class="grid common"><div><label for="rate">Скорость <span>мл/ч</span></label><select id="rate"></select></div><div><label for="base">Базовый объём <span>мл</span></label><select id="base"></select></div></div>
+<p class="hint">Препарат добавляется сверх базового объёма.</p></form>
+<section class="result" aria-label="Результат расчёта" aria-live="polite" aria-atomic="true"><div class="result-top"><span>ПРИГОТОВЛЕНИЕ СМЕСИ</span><span class="dot" aria-hidden="true"></span></div><div id="result"></div><p id="warning" class="warning" hidden></p></section>
+<button id="copy" class="copy">Скопировать расчёт</button><p id="copy-status" role="status"></p>
+<details id="calculation-details"><summary>Как получен расчёт</summary><div id="calculation-steps" class="reference" aria-live="polite"></div></details>
+<footer>Без сервера · для офлайн-доступа сохраните страницу</footer></div><section id="panel-rer" class="panel newpanel orange"><h2>Энтеральное питание · RER</h2><div class="grid"><div class="weight-row"><label for="nut-kind">Вид животного</label><select id="nut-kind"><option value="cat">Кошка</option><option value="dog">Собака</option></select></div><div class="weight-row"><label for="nut-weight">Масса, кг</label><input type="text" inputmode="decimal" value="4" id="nut-weight"></div></div><div class="grid"><div class="weight-row"><label for="nut-goal">Цель, % RER</label><select id="nut-goal"><option value="20" >20%</option><option value="25" >25%</option><option value="30" >30%</option><option value="50" >50%</option><option value="75" >75%</option><option value="80" >80%</option><option value="90" >90%</option><option value="100" selected>100%</option></select></div><div class="weight-row"><label for="nut-interval">Интервал ЭП</label><select id="nut-interval"><option value="2" >Каждые 2 ч</option><option value="4" >Каждые 4 ч</option><option value="6" >Каждые 6 ч</option><option value="8" selected>Каждые 8 ч</option><option value="12" >Каждые 12 ч</option></select></div></div><div class="weight-row"><label for="nut-food">Влажный корм Farmina Vet Life</label><select id="nut-food"></select></div><div class="result"><div class="result-top">РАЦИОН ЭП</div><div id="rer-out"></div></div><details><summary>Как получен расчёт</summary><div id="rer-details" class="reference"></div></details></section><section id="panel-k" class="panel">
+<div aria-label="Протокол расчёта" class="mode" role="group">
+<button aria-pressed="true" id="k-icu" type="button">Таблица ОРИТ</button>
+<button aria-pressed="false" id="k-aaha" type="button">AAHA 2024</button>
+</div>
+<div class="kg">
+<div class="kf"><label for="k-m">Масса пациента, кг</label><input id="k-m" inputmode="decimal" placeholder="" type="text" value=""/></div>
+<div class="kf"><label for="k-k">Калий крови, ммоль/л</label><input id="k-k" inputmode="decimal" placeholder="" type="text" value=""/></div>
+<div class="kf"><label for="k-percent">Концентрация KCl</label><select id="k-percent"><option value="4">4%</option><option value="7.5">7,5%</option><option value="10">10%</option></select></div>
+<div class="kf"><label for="k-access">Венозный доступ</label><select id="k-access"><option value="ПВК">ПВК</option><option value="ЦВК">ЦВК</option></select></div>
+<div class="kf"><label for="k-target">Доза, ммоль/кг/ч</label><select id="k-target"><option selected="" value="">Выберите</option><option value="0.01">0,01</option><option value="0.02">0,02</option><option value="0.03">0,03</option><option value="0.04">0,04</option><option value="0.05">0,05</option><option value="0.06">0,06</option><option value="0.07">0,07</option><option value="0.08">0,08</option><option value="0.09">0,09</option><option value="0.10">0,10</option><option value="0.11">0,11</option><option value="0.12">0,12</option><option value="0.13">0,13</option><option value="0.14">0,14</option><option value="0.15">0,15</option><option value="0.16">0,16</option><option value="0.17">0,17</option><option value="0.18">0,18</option><option value="0.19">0,19</option><option value="0.20">0,20</option><option value="0.21">0,21</option><option value="0.22">0,22</option><option value="0.23">0,23</option><option value="0.24">0,24</option><option value="0.25">0,25</option><option value="0.26">0,26</option><option value="0.27">0,27</option><option value="0.28">0,28</option><option value="0.29">0,29</option><option value="0.30">0,30</option><option value="0.31">0,31</option><option value="0.32">0,32</option><option value="0.33">0,33</option><option value="0.34">0,34</option><option value="0.35">0,35</option><option value="0.36">0,36</option><option value="0.37">0,37</option><option value="0.38">0,38</option><option value="0.39">0,39</option><option value="0.40">0,40</option><option value="0.41">0,41</option><option value="0.42">0,42</option><option value="0.43">0,43</option><option value="0.44">0,44</option><option value="0.45">0,45</option><option value="0.46">0,46</option><option value="0.47">0,47</option><option value="0.48">0,48</option><option value="0.49">0,49</option><option value="0.50">0,50</option></select></div>
+<div class="kf"><label for="k-hours">Длительность, ч</label><select id="k-hours"><option value="2">2</option><option value="4">4</option><option selected="" value="6">6</option><option value="8">8</option><option value="12">12</option><option value="24">24</option></select></div>
+<details class="k-dose-help"><summary><span aria-hidden="true">📖</span> Рекомендации <span class="k-chevron" aria-hidden="true">⌄</span></summary><div class="reference"><p id="k-dose-source">По локальной таблице отделения „Стартовая скорость инфузии 4% KCl“ (Павлюченко А. Ю.).</p><p><b>Стартовая скорость инфузии 4% KCl</b><br><small>Округлённые значения таблицы отделения, мл/ч концентрата KCl 4%.</small></p><div class="kf"><label for="k-table-weight">Масса в таблице, кг</label><select id="k-table-weight" aria-controls="k-icu-table"></select></div><table id="k-icu-table"></table><table id="k-table"></table><p id="k-stocks"></p></div></details>
+</div>
+<label class="kcheck"><input id="k-maintenance" type="checkbox"/>Показания к поддерживающему введению подтверждены</label>
+<p class="hint" id="k-guide" hidden></p>
+<div class="result" id="k-demand"><div class="result-top">ПОТРЕБНОСТЬ В KCl</div>
+<div class="volume-row"><span id="k-period">За выбранный период</span><strong id="k-needed">—</strong></div><small id="k-amount"></small></div>
+<h2>Разведение KCl : NaCl</h2><div id="k-ratios" class="mode" role="group" aria-label="Разведение KCl к NaCl"><button type="button" data-ratio="1" aria-pressed="true">1:1</button><button type="button" data-ratio="2" aria-pressed="false">1:2</button><button type="button" data-ratio="3" aria-pressed="false">1:3</button><button type="button" data-ratio="4" aria-pressed="false">1:4</button></div>
+<div class="result"><div class="result-top">ПРИГОТОВЛЕНИЕ СМЕСИ</div><div id="k-result"></div></div>
+<div id="k-messages" aria-live="polite"></div>
+<button class="copy" disabled="" id="k-copy">Скопировать расчёт</button><p id="k-feedback" role="status"></p>
+<details><summary>Расширенные клинические параметры</summary><div class="reference"><div class="kg"><div class="kf"><label for="k-limit">Лимит ЦВК, ммоль/л</label><input id="k-limit" inputmode="decimal" placeholder="" type="text" value=""/></div><div class="kf"><label for="k-osm-limit">Лимит ЦВК, мОсм/л</label><input id="k-osm-limit" inputmode="decimal" placeholder="По протоколу" type="text"/></div><div class="kf"><label for="k-low">Референс от, ммоль/л</label><input id="k-low" inputmode="decimal" placeholder="Из бланка" type="text" value=""/></div>
+<div class="kf"><label for="k-upper">Референс до, ммоль/л</label><input id="k-upper" inputmode="decimal" placeholder="Из бланка" type="text" value=""/></div>
+<div class="kf"><label for="k-extra">Другие источники K, ммоль/ч</label><input id="k-extra" inputmode="decimal" placeholder="" type="text" value="0"/></div>
+<div class="kf"><label for="k-parallel">Параллельные инфузии, мл/ч</label><input id="k-parallel" inputmode="decimal" placeholder="" type="text" value="0"/></div>
+<div class="kf"><label for="k-maxFlow">Суммарный лимит, мл/ч</label><input id="k-maxFlow" inputmode="decimal" placeholder="Не задан" type="text" value=""/></div>
+<div class="kf"><label for="k-repeat">Контроль калия через, ч</label><input id="k-repeat" inputmode="decimal" placeholder="Не задан" type="text" value=""/></div>
+<div class="kf"><label for="k-stock-osm">KCl по маркировке, мОсм/л</label><input id="k-stock-osm" inputmode="decimal" placeholder="Расчёт по формуле" type="text"/></div>
+<div class="kf"><label for="k-saline-osm">NaCl по маркировке, мОсм/л</label><input id="k-saline-osm" inputmode="decimal" placeholder="308" type="text"/></div>
+</div>
+<div class="kf"><label for="k-renal">Диурез и функция почек</label><select id="k-renal"><option value="Не оценены">Не оценены</option><option value="Оценены, диурез сохранён">Оценены, диурез сохранён</option><option value="Олигурия">Олигурия</option><option value="Анурия">Анурия</option></select></div>
+</div></details>
+<details><summary>Как получен расчёт</summary><div class="reference"><div id="k-work"></div></div></details>
+</section>
+<section id="panel-pep" class="panel newpanel blue"><h2>ПЭП · смешанное питание</h2><div class="grid"><div class="weight-row"><label for="pep-kind">Вид животного</label><select id="pep-kind"><option value="cat">Кошка</option><option value="dog">Собака</option></select></div><div class="weight-row"><label for="pep-weight">Масса, кг</label><input type="text" inputmode="decimal" value="4" id="pep-weight"></div></div><div class="weight-row"><label for="pep-goal">Энергетическая цель, % RER</label><select id="pep-goal"><option value="20">20%</option><option value="25">25%</option><option value="30">30%</option><option value="50">50%</option><option value="75">75%</option><option value="80">80%</option><option value="90">90%</option><option value="100" selected>100%</option></select></div><div class="weight-row"><label for="pep-mode">Режим питания</label><select id="pep-mode"><option value="100">Полное ПЭП</option><option value="50" selected>Смешанное: ПЭП + ЭП</option></select></div><div id="pep-ratio-wrap" class="weight-row pep-ratio-box"><div class="pep-ratio-heading"><label for="pep-ratio">Доля ПЭП</label><strong id="pep-ratio-value">50%</strong></div><input type="range" id="pep-ratio" min="0" max="100" step="5" value="50" aria-label="Доля ПЭП, процентов"><div class="pep-ratio-bar"><span id="pep-ratio-fill"></span><span class="pep-ratio-remain"></span></div><div class="pep-ratio-labels"><span id="pep-ratio-pn">ПЭП 50%</span><span id="pep-ratio-en">ЭП 50%</span></div></div><div id="pep-food-fields"><div class="weight-row"><label for="pep-food">Влажный корм Farmina Vet Life</label><select id="pep-food"></select></div><div class="weight-row"><label for="pep-interval">Интервал ЭП</label><select id="pep-interval"><option value="2">Каждые 2 ч</option><option value="4">Каждые 4 ч</option><option value="6">Каждые 6 ч</option><option value="8" selected>Каждые 8 ч</option><option value="12">Каждые 12 ч</option></select></div></div><div class="grid"><div class="weight-row"><label for="pep-aa">Аминовен</label><select id="pep-aa"><option value="5">Аминовен 5%</option><option value="10" selected>Аминовен 10%</option><option value="15">Аминовен 15%</option></select></div><div class="weight-row"><div class="field-label-with-help"><label for="pep-aa-dose">Доза АА, г/кг/сут</label></div><input type="text" inputmode="decimal" value="" placeholder="Введите назначение" id="pep-aa-dose"></div></div><div class="help-link-row help-aa"><button class="field-help-link" id="aa-help-toggle" type="button" aria-label="Рекомендации по дозировке аминокислот" aria-expanded="false" aria-controls="aa-help"><span class="book">📖</span><span class="txt">Рекомендации</span><span class="chev">⌄</span></button></div><div id="aa-help" class="aa-help" hidden><h3>Аминокислоты · ПЭП</h3><div class="aa-baselines"><div><b>Собаки</b><div class="aa-dose-big">2,5–3 г/кг/сут</div></div><div><b>Кошки</b><div class="aa-dose-big">≈ 4 г/кг/сут</div></div></div><p><b>Истощение, голодание:</b> не увеличивать дозу только из-за худобы. При риске рефидинга у кошек — до 20% RER в первые сутки. Контроль фосфора, калия, магния.</p><p><b>Сепсис, SIRS, травмы, ожоги:</b> рассмотреть повышение при выраженном катаболизме.</p><p><b>Энтеропатия или нефропатия с потерей белка, раны:</b> рассмотреть повышение с учётом потерь.</p><p><b>ОПП:</b> не снижать автоматически. При диализе учитывать потери аминокислот. Контроль мочевины и диуреза.</p><p><b>ХБП:</b> при стабильном состоянии рассмотреть снижение; при катаболизме — избегать дефицита. Контроль мочевины, фосфора, мышечной массы.</p><p><b>После операции:</b> без осложнений — базовая доза; при инфекции и потерях — рассмотреть повышение.</p><p class="aa-sources">Источники: <a href="https://pubmed.ncbi.nlm.nih.gov/11400850/" target="_blank" rel="noopener">Mauldin</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11107985/" target="_blank" rel="noopener">Питание кошек, 2022</a> · <a href="https://doi.org/10.1016/j.tvjl.2024.106068" target="_blank" rel="noopener">ОПП, 2024</a>.</p></div><div class="grid"><div class="weight-row"><label for="pep-dex">Раствор глюкозы</label><select id="pep-dex"><option value="5">5%</option><option value="10">10%</option><option value="20">20%</option><option value="40" selected>40%</option></select></div><div class="weight-row"><label for="pep-lipid">Липидная эмульсия</label><select id="pep-lipid"><option value="smof20">СМОФлипид 20%</option><option value="lipo20">Липофундин MCT/LCT 20%</option><option value="lipo10">Липофундин MCT/LCT 10%</option></select></div></div><div class="grid"><div class="weight-row"><div class="field-label-with-help"><label for="pep-fat">Липиды, % небелковых ккал</label></div><select id="pep-fat"><option value="0" >0%</option><option value="10" >10%</option><option value="20" >20%</option><option value="30" >30%</option><option value="40" >40%</option><option value="50" selected>50%</option><option value="60" >60%</option><option value="70" >70%</option><option value="80" >80%</option><option value="90" >90%</option><option value="100" >100%</option></select></div><div class="weight-row"><label for="pep-hours">Время инфузии, ч</label><select id="pep-hours"><option value="12">12</option><option value="24" selected>24</option></select></div></div><div class="help-link-row help-fat"><button class="field-help-link" id="fat-help-toggle" type="button" aria-label="Рекомендации по доле липидов" aria-expanded="false" aria-controls="fat-help"><span class="book">📖</span><span class="txt">Рекомендации</span><span class="chev">⌄</span></button></div><div id="fat-help" class="aa-help" hidden><h3>Липиды · ПЭП</h3><div class="aa-baselines"><div><b>Собаки</b><div class="fat-dose-big">50%</div><small>Глюкоза 50%</small></div><div><b>Кошки</b><div class="fat-dose-big">60–70%</div><small>Глюкоза 30–40%</small></div></div><p class="aa-tip"><b>Гипергликемия:</b> рассмотреть ↑ липидов, ↓ глюкозы, если ТГ нормальные.</p><p><b>Гипертриглицеридемия:</b> ↓ липиды; при выраженной — пересмотреть введение.</p><p><b>Сепсис, SIRS:</b> без автоматического повышения. Контроль ТГ и глюкозы.</p><p><b>Истощение, голодание:</b> постепенно повышать общую калорийность; долю липидов не увеличивать автоматически.</p><p><b>Панкреатит:</b> оценивать ТГ и переносимость; фиксированной доли нет.</p><p><b>Болезни печени:</b> оценивать ТГ и глюкозу; индивидуальная коррекция.</p><p class="aa-tip"><b>Контроль:</b> ТГ, глюкоза, липиды (г/кг/сут), скорость введения. Процент не заменяет проверку липидной нагрузки.</p><p class="aa-sources">Источники: <a href="https://www.cliniciansbrief.com/article/parenteral-nutrition" target="_blank" rel="noopener">Clinician’s Brief</a> · <a href="https://www.vin.com/apputil/content/defaultadv1.aspx?id=5709780&pId=11372" target="_blank" rel="noopener">WSAVA Congress</a> · <a href="https://onlinelibrary.wiley.com/doi/10.1002/9781119375241.ch21" target="_blank" rel="noopener">Applied Veterinary Clinical Nutrition</a>.</p></div><div class="result"><div class="result-top">ПРЕДВАРИТЕЛЬНЫЙ МАТЕМАТИЧЕСКИЙ РАСЧЁТ</div><div id="pep-out"></div></div><details><summary>Математика и источники</summary><div class="reference" id="pep-details"></div></details></section></main><script>// Рабочие настройки пользователя, не клинические рекомендации.
+const range = (start, end, step) => Array.from({ length: Math.round((end-start)/step)+1 }, (_,i) => Number((start+i*step).toFixed(2)));
+const rates = [0.5,...range(1,20,1),...range(25,50,5),...range(60,300,10)]; // Скорости инфузии, мл/ч.
+const baseVolumes = [10,20,50,500];
+const smallVolumeThreshold = 0.1; // Только сигнал внимания, не универсальный предел точности шприца.
+const drugs = [
+ {id:'lidocaine',name:'Лидокаин',unit:'мкг/кг/мин',doses:[5,10,15,20,25,30,35,40,45,50],concentrations:[{value:100,label:'10% · 100 мг/мл'},{value:20,label:'2% · 20 мг/мл'}]},
+ {id:'dex',name:'Дексмедетомидин',unit:'мкг/кг/ч',doses:range(0.1,1,0.1),concentrations:[{value:0.1,label:'100 мкг/мл'}]},
+ {id:'nor',name:'Норадреналин',unit:'мкг/кг/мин',doses:range(0.1,3,0.1),concentrations:[{value:1,label:'1 мг/мл'},{value:2,label:'2 мг/мл'}]},
+ {id:'zoletil',name:'Золетил',unit:'мг/кг/ч',doses:range(0.1,1,0.1),concentrations:[25,30,50,100].map(value=>({value,label:`${value} мг/мл`}))},
+ {id:'cerucal',name:'Церукал (метоклопрамид)',unit:'мг/кг/сут',doses:[...range(0.25,1.95,0.1),2],concentrations:[{value:5,label:'5 мг/мл'}]},
+ {id:'dopamine',name:'Допамин',unit:'мкг/кг/мин',doses:range(1,15,1),concentrations:[5,10,20,40].map(value=>({value,label:`${value} мг/мл`}))},
+ {id:'dobutamine',name:'Добутамин',unit:'мкг/кг/мин',doses:[...range(0.5,5,0.5),...range(6,20,1)],concentrations:[{value:12.5,label:'12,5 мг/мл'}]}
+];
+
+const factors = {'мкг/кг/мин':60/1000,'мкг/кг/ч':1/1000,'мг/кг/ч':1,'мг/кг/сут':1/24};
+function positive(value, name) {
+ if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) throw new Error(`${name}: требуется положительное конечное число.`);
+}
+function massPerHour(dose, weight, unit) {
+ positive(dose,'Доза'); positive(weight,'Масса');
+ if (!(unit in factors)) throw new Error('Неизвестные единицы дозы.');
+ const value = dose * weight * factors[unit]; positive(value,'Поступление препарата'); return value;
+}
+function calculate({weight, base, rate, components}) {
+ positive(weight,'Масса'); positive(base,'Базовый объём'); positive(rate,'Скорость');
+ if (!Array.isArray(components) || !components.length) throw new Error('Выберите препарат.');
+ const entries = components.map(c=>{
+  positive(c.concentration,'Концентрация');
+  const mass = massPerHour(c.dose,weight,c.unit);
+  const a = mass / rate / c.concentration; positive(a,'Доля препарата');
+  return {...c,mass,a};
+ });
+ const fraction = entries.reduce((sum,c)=>sum+c.a,0);
+ if (!Number.isFinite(fraction) || fraction >= 1) throw new Error('Невозможная смесь: сумма долей ≥ 1. Измените скорость, концентрации или назначенные дозы после клинической проверки.');
+ const total = base/(1-fraction); const hours = total/rate;
+ positive(total,'Итоговый объём'); positive(hours,'Продолжительность');
+ const result = entries.map(c=>{ const volume=c.a*total; positive(volume,'Объём препарата'); return {...c,volume}; });
+ return {total,hours,rate,base,weight,fraction,components:result};
+}
+function formatNumber(value) {
+ if (!Number.isFinite(value)) return '—';
+ if(value>0 && value<0.000001) return value.toExponential(3).replace('.',',');
+ const digits = value>0 && value<0.001 ? Math.min(9,Math.ceil(-Math.log10(value))+2) : 3;
+ return new Intl.NumberFormat('ru-RU',{maximumFractionDigits:digits}).format(value);
+}
+function formatDuration(hours) {
+ const minutes=Math.round(hours*60);
+ return `${Math.floor(minutes/60)} ч ${minutes%60} мин`;
+}
+function summary(r) {
+ return [`ИПС · масса ${formatNumber(r.weight)} кг`,`Базовый объём: ${formatNumber(r.base)} мл (без изъятия раствора)`,...r.components.map(c=>`${c.name}: доза ${formatNumber(c.dose)} ${c.unit}; исходная концентрация ${formatNumber(c.concentration)} мг/мл; добавить ${formatNumber(c.volume)} мл`),`Фактический объём: ${formatNumber(r.total)} мл`,`Общая скорость: ${formatNumber(r.rate)} мл/ч`,`До окончания: ${formatDuration(r.hours)}`,'Объёмы отображены с округлением; требуется независимая клиническая проверка.'].join('\n');
+}
+
+const f=formatNumber;
+const $=id=>document.getElementById(id);
+let mode='single', latest=null;
+const selections=new Map(drugs.map(d=>[d.id,{dose:d.doses[0],concentration:d.concentrations[0].value}]));
+function options(select,values,current){select.replaceChildren(...values.map(({value,label})=>{const o=document.createElement('option');o.value=value;o.textContent=label;o.selected=value===current;return o;}));}
+options($('drug'),drugs.map(d=>({value:d.id,label:d.name})),drugs[0].id);
+options($('rate'),rates.map(value=>({value,label:f(value)})),2);
+options($('base'),baseVolumes.map(value=>({value,label:f(value)})),20);
+function active(){return mode==='single'?[drugs.find(d=>d.id===$('drug').value)]:[drugs[0],drugs[1],...($('third').checked?[drugs[3]]:[])];}
+function renderComponents(){
+ $('components').replaceChildren(...active().map(d=>{
+  const saved=selections.get(d.id);
+  if(!d.doses.includes(saved.dose))saved.dose=d.doses[0];
+  if(!d.concentrations.some(c=>c.value===saved.concentration))saved.concentration=d.concentrations[0].value;
+  const block=document.createElement('div');block.className='component';
+  if(mode==='combo'){const h=document.createElement('h2');h.textContent=d.name;block.append(h);}
+  const grid=document.createElement('div');grid.className='grid';
+  for(const [key,title,unit,values] of [['dose','Доза',d.unit,d.doses.map(value=>({value,label:f(value)}))],['concentration','Исходная концентрация','',d.concentrations]]){
+   const cell=document.createElement('div');const label=document.createElement('label');label.htmlFor=`${d.id}-${key}`;label.append(title);if(unit){const span=document.createElement('span');span.textContent=unit;label.append(span);}
+   const select=document.createElement('select');select.id=label.htmlFor;options(select,values,saved[key]);select.addEventListener('change',()=>{saved[key]=Number(select.value);update();});cell.append(label,select);grid.append(cell);
+  } block.append(grid);return block;
+ }));update();
+}
+function showCalculationSteps(r){
+ const root=$('calculation-steps');root.replaceChildren();if(!r)return;
+ const number=x=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:6}).format(x);
+ const para=(str,cls='')=>{const p=document.createElement('p');p.textContent=str;if(cls)p.className=cls;root.append(p);return p;};
+ const fraction=(numerator,denominator,result,unit="мл")=>{
+  const wrap=document.createElement('div');wrap.className='equation-scroll';
+  const eq=document.createElement('div');eq.className='equation';
+  const v=document.createElement('span');v.textContent='V = ';
+  const frac=document.createElement('span');frac.className='math-frac';
+  const top=document.createElement('span');top.className='math-num';top.textContent=numerator;
+  const bottom=document.createElement('span');bottom.className='math-den';bottom.textContent=denominator;
+  frac.append(top,bottom);const equal=document.createElement('span');equal.textContent=` = ${number(result)}${unit?" "+unit:""}`;
+  eq.append(v,frac,equal);wrap.append(eq);root.append(wrap);
+ };
+ const factor={'мкг/кг/мин':60,'мкг/кг/ч':1,'мг/кг/ч':1,'мг/кг/сут':1/24};
+ const rawConcentration=c=>c.unit.startsWith('мкг/')?c.concentration*1000:c.concentration;
+ const conversion=c=>c.unit==='мкг/кг/мин'?'60':c.unit==='мг/кг/сут'?'1/24':'1';
+ const base=number(r.base),weight=number(r.weight),rate=number(r.rate);
+ para(`Поскольку мы добавляем ${r.components.map(c=>c.name.toLowerCase()).join(' и ')} к ${base} мл раствора, а не заменяем ими часть раствора, учитываем увеличение конечного объёма смеси.`,'step-title');
+ para(`Масса пациента: ${weight} кг; скорость инфузомата: ${rate} мл/ч; базовый объём: ${base} мл.`);
+ if(r.components.length===1){
+  const c=r.components[0],d=number(c.dose),k=conversion(c),C=number(rawConcentration(c)),u=c.unit.startsWith('мкг/')?'мкг':'мг';
+  para(`${c.name}: ${d} ${c.unit}; исходная концентрация ${number(c.concentration)} мг/мл (${C} ${u}/мл).`);
+  para(c.unit==='мкг/кг/мин'?'Переводим минуты в часы: 60 мин/ч.':c.unit==='мг/кг/сут'?'Переводим сутки в часы: делим на 24 ч/сут.':'Доза уже задана за час.');
+  fraction(`${d} × ${weight} × ${k} × ${base}`,`${C} × ${rate} − ${d} × ${weight} × ${k}`,c.volume);
+  para(`В числителе: доза (${c.unit}) × масса (кг) × коэффициент времени × базовый объём (мл). В знаменателе: концентрация (${u}/мл) × скорость (мл/ч) − доза × масса × коэффициент времени.`);
+ }else{
+  para('Для общей смеси учитываем добавление каждого препарата: доли объёмов суммируются, поскольку скорость инфузомата одна для всей смеси.','step-title');
+  r.components.forEach((c,i)=>{
+   const d=number(c.dose),k=conversion(c),C=number(rawConcentration(c)),u=c.unit.startsWith('мкг/')?'мкг':'мг';
+   para(`${i+1}. ${c.name}: ${d} ${c.unit}; исходная концентрация ${number(c.concentration)} мг/мл (${C} ${u}/мл).`,'step-title');
+   fraction(`${d} × ${weight} × ${k}`,`${C} × ${rate}`,c.a,"");
+   para(`Доля препарата в конечной смеси: ${number(c.a)}; размерность сокращается.`);
+  });
+  para(`Сумма долей: ${r.components.map(c=>number(c.a)).join(' + ')} = ${number(r.fraction)}.`);
+  fraction(base,`1 − (${r.components.map(c=>number(c.a)).join(' + ')})`,r.total);
+  para('Здесь V — общий конечный объём смеси. Объём каждого препарата = его доля × общий конечный объём.');
+  r.components.forEach(c=>para(`${c.name}: ${number(c.a)} × ${number(r.total)} мл = ${number(c.volume)} мл.`));
+ }
+ para(`Добавить препарат${r.components.length>1?'ы':''}: ${r.components.map(c=>`${c.name} — ${number(c.volume)} мл`).join('; ')}.`,'step-title');
+ para(`Конечный объём: ${base} + ${r.components.map(c=>number(c.volume)).join(' + ')} = ${number(r.total)} мл.`);
+ para(`Продолжительность: ${number(r.total)} мл ÷ ${rate} мл/ч = ${number(r.hours)} ч (${formatDuration(r.hours)}).`);
+ para('Промежуточные вычисления выполняются без округления. Показанные значения округлены; фактическое отмеривание препарата влияет на полученную дозу.','step-note');
+ para('Математический расчёт не подтверждает клиническую допустимость дозировки и физико-химическую совместимость смеси.','step-note');
+}
+function update(){
+ latest=null;showCalculationSteps(null);$('copy').disabled=true;$('warning').hidden=true;$('copy-status').textContent='';
+ const raw=$('weight').value.trim().replace(',','.');const weight=/^\d+(?:\.\d*)?$/.test(raw)?Number(raw):NaN;
+ const invalid=!Number.isFinite(weight)||weight<=0;
+ $('weight').setAttribute('aria-invalid',String(invalid));$('weight-error').textContent=invalid?'Введите положительную массу в кг.':'';
+ try{
+  if(invalid)throw new Error('Введите положительную массу пациента.');
+  latest=calculate({weight,base:Number($('base').value),rate:Number($('rate').value),components:active().map(d=>({name:d.name,unit:d.unit,...selections.get(d.id)}))});
+  const rows=latest.components.map(c=>{const row=document.createElement('div');row.className='volume-row';const name=document.createElement('span');name.textContent=`Добавить ${c.name}:`;const value=document.createElement('strong');value.append(f(c.volume));const unit=document.createElement('small');unit.textContent=' мл';value.append(unit);row.append(name,value);return row;});
+  const stats=document.createElement('div');stats.className='stats';
+  for(const [label,value] of [['Фактический объём',`${f(latest.total)} мл`],['Общая скорость',`${f(latest.rate)} мл/ч`],['До окончания',formatDuration(latest.hours)]]){const item=document.createElement('div');const l=document.createElement('span');l.textContent=label;const v=document.createElement('b');v.textContent=value;item.append(l,v);stats.append(item);}
+  $('result').replaceChildren(...rows,stats);showCalculationSteps(latest);$('copy').disabled=false;
+  if(latest.components.some(c=>c.volume<smallVolumeThreshold)){$('warning').textContent='Малый объём препарата: надёжность отмеривания требует отдельной проверки.';$('warning').hidden=false;}
+ }catch(error){const p=document.createElement('p');p.className='calculation-error';p.textContent=error.message;$('result').replaceChildren(p);}
+}
+for(const m of ['single','combo'])$(m).addEventListener('click',()=>{mode=m;document.body.classList.toggle('combined',m==='combo');for(const b of ['single','combo'])$(b).setAttribute('aria-pressed',String(b===m));$('drug-choice').hidden=m!=='single';$('combo-choice').hidden=m!=='combo';renderComponents();});
+$('drug').addEventListener('change',renderComponents);$('third').addEventListener('change',renderComponents);
+$('weight').addEventListener('input',update);for(const id of ['rate','base'])$(id).addEventListener('change',update);
+$('form').addEventListener('submit',e=>e.preventDefault());
+async function copyText(text,status){try{await navigator.clipboard.writeText(text);status.textContent='Расчёт скопирован';}catch{const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.select();const ok=document.execCommand('copy');area.remove();status.textContent=ok?'Расчёт скопирован':'Копирование недоступно в этом браузере.';}}
+$('copy').addEventListener('click',()=>{if(latest)copyText(summary(latest),$('copy-status'));});
+renderComponents();
+
+
+// Nutrition module. All animal-specific prescriptions require independent veterinary review.
+const NFOODS={cat:[['conv','Convalescence',141.2,14.0],['gi','Gastrointestinal',122.2,9.4],['renal','Renal',120.2,7.3]],dog:[['conv','Convalescence',118.8,11.6],['gi','Gastrointestinal',120.4,8.9],['hypo','Hypoallergenic Duck & Potato',124.0,9.5]]};
+const LIPIDS={smof20:{name:'СМОФлипид 20%',density:2,lipid:0.2},lipo20:{name:'Липофундин MCT/LCT 20%',density:1.935,lipid:0.2},lipo10:{name:'Липофундин MCT/LCT 10%',density:1.035,lipid:0.1}};
+const nv=id=>document.getElementById(id), num=id=>Number(nv(id).value.trim().replace(',','.')),formatN=x=>Number.isFinite(x)?new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(x):'—';
+function setNutritionTab(tab){document.querySelectorAll('.panel').forEach(el=>el.classList.toggle('active',el.id==='panel-'+tab));document.querySelectorAll('.topnav button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.tab===tab)));document.body.classList.toggle('orange',tab==='rer');document.body.classList.toggle('blue',tab==='pep');document.getElementById('current-calculator').textContent=({ips:'ИПС',rer:'RER · ЭП',k:'Калий',pep:'ПЭП'})[tab]||'ИПС';}
+document.querySelectorAll('.topnav button').forEach(el=>el.addEventListener('click',()=>setNutritionTab(el.dataset.tab)));
+function updateFoods(){const kind=nv('nut-kind').value, prev=nv('nut-food').value;nv('nut-food').replaceChildren(...NFOODS[kind].map(([id,name])=>{const o=document.createElement('option');o.value=id;o.textContent='Farmina Vet Life '+name;return o;}));if(NFOODS[kind].some(x=>x[0]===prev))nv('nut-food').value=prev;}
+function nutritionParams(kindId,weightId,goalId,foodId,intervalId){
+ const w=num(weightId),p=num(goalId),interval=num(intervalId),kind=nv(kindId).value;
+ if(!(w>0&&w<500&&p>0&&interval>0))return null;
+ const RER=w>=2&&w<=45?30*w+70:70*Math.pow(w,.75),target=RER*p/100;
+ const chosen=NFOODS[kind].find(x=>x[0]===nv(foodId).value)||NFOODS[kind][0];
+ return {w,p,interval,RER,target,chosen,feedings:24/interval};
+}
+function drawNutrition(){
+ const d=nutritionParams('nut-kind','nut-weight','nut-goal','nut-food','nut-interval');const rerOut=nv('rer-out');
+ if(!d){rerOut.textContent='Введите корректную массу и цель.';return;}
+ const {w,p,interval,RER,target,chosen,feedings}=d,perday=target*100/chosen[2],portion=perday/feedings;
+rerOut.innerHTML=`<p>RER: <strong>${formatN(RER)} ккал/сут</strong></p><p>Энергетическая цель: <strong>${formatN(target)} ккал/сут</strong></p><p>Корм: <strong>${formatN(perday)} г/сут</strong></p><p>Одно кормление: <strong>${formatN(portion)} г</strong> (${feedings} ${feedings === 1 ? 'кормление' : feedings >= 2 && feedings <= 4 ? 'кормления' : 'кормлений'}/сут)</p>`;nv('rer-details').textContent=`RER = ${w>=2&&w<=45?'30 × масса + 70':'70 × масса ^ 0,75'}. Цель = RER × ${p}/100. Корм = ккал/сут × 100 / ${chosen[2]} ккал/100 г. На одно кормление = г/сут ÷ (24 / ${interval}).`;
+}
+// Подсказка по набору: количество шприцев и фактический объём в каждом.
+// Расчёт не подтверждает совместимость компонентов или допустимость способа введения.
+function pepSyringes(volume){
+ if(!Number.isFinite(volume)||volume<=0)return 'не требуется';
+ const n=Math.floor((volume+1e-8)/50);
+ const rem=Math.max(0,volume-n*50);
+ const parts=[];
+ if(n)parts.push(`${n}×50 мл (по 50)`);
+ if(rem>1e-7){const capacity=rem<=10?10:rem<=20?20:50;parts.push(`1×${capacity} мл (${formatN(rem)} мл)`);}
+ return parts.join(' + ');
+}
+// Один общий контейнер для трёхкомпонентной смеси, только при подтверждённой совместимости.
+function pepCombinedAssembly(aaV,lipidV,glV,hours,lipidId,osmolarity){
+ const blockHours=Math.min(hours,12);
+ const fraction=blockHours/hours;
+ const a=aaV*fraction,l=lipidV*fraction,g=glV*fraction;
+ const v=a+l+g;
+ const blocks=Math.ceil(hours/12);
+ const lipidName=LIPIDS[lipidId].name;
+ return `<div class="pep-assembly" aria-label="Расчёт объёмов для одного контейнера">
+ <div class="pep-assembly-head"><span>НАБОР · ${formatN(blockHours)} Ч</span><span class="pep-assembly-status">СОВМЕСТИМОСТЬ НЕ ПОДТВЕРЖДЕНА</span></div>
+ <div class="pep-assembly-grid"><span>Аминовен</span><b>${formatN(a)} мл</b><span>Глюкоза</span><b>${formatN(g)} мл</b><span>${lipidName}</span><b>${formatN(l)} мл</b></div>
+ <div class="pep-assembly-totals"><div><small>Объём набора</small><strong>${formatN(v)} мл</strong></div><div><small>Расчётная скорость</small><strong>${formatN((aaV+lipidV+glV)/hours)} мл/ч</strong></div></div>
+ <div class="pep-assembly-osm"><span>Осмолярность · оценка</span><strong>${Number.isFinite(osmolarity)?formatN(osmolarity)+' мОсм/л':'—'}</strong></div>
+ ${Number.isFinite(osmolarity)&&osmolarity>=900?'<div class="pep-osm-warning">⚠ Оценка ≥900 мОсм/л: требуется оценить центральный доступ и конкретную смесь. Не разбавлять без проверки совместимости.</div>':'<div class="pep-osm-hint">Ниже 900 мОсм/л по оценке. Периферический доступ не подтверждён.</div>'}
+ <div class="pep-assembly-syr"><b>Шприцы (расчёт):</b> ${pepSyringes(v)}${blocks>1?`<div class="pep-assembly-muted">Наборов за ${formatN(hours)} ч: ${blocks}</div>`:''}</div>
+ </div>`;
+}
+
+function drawPep(){
+ const d=nutritionParams('pep-kind','pep-weight','pep-goal','pep-food','pep-interval');const pepOut=nv('pep-out');
+ if(!d){pepOut.textContent='Введите корректную массу и цель.';return;}
+ const {w,target,chosen,feedings}=d;
+const mode=nv('pep-mode').value,ratio=mode==='100'?100:num('pep-ratio');nv('pep-ratio-value').textContent=ratio+'%';nv('pep-ratio-pn').textContent='ПЭП '+ratio+'%';nv('pep-ratio-en').textContent='ЭП '+(100-ratio)+'%';nv('pep-ratio-fill').style.width=ratio+'%';nv('pep-ratio-wrap').hidden=mode==='100';nv('pep-food-fields').hidden=ratio===100;const pn=target*ratio/100,en=target-pn,entgrams=en*100/chosen[2];let summaryLines=[`<p>Всего: <strong>${formatN(target)} ккал/сут</strong></p>`,`<p>ПЭП: <strong>${formatN(pn)} ккал/сут</strong> (${ratio}%)</p>`,`<p>ЭП: <strong>${formatN(en)} ккал/сут</strong> (${100-ratio}%)</p>`,`<p class="pep-feed-line">Корм: <strong>${formatN(entgrams)} г/сут</strong></p><p class="pep-feed-line">На кормление: <strong>${formatN(entgrams/feedings)} г × ${feedings} ${feedings === 1 ? 'кормление' : feedings >= 2 && feedings <= 4 ? 'кормления' : 'кормлений'}</strong></p>`];
+let lines=[];let safetyLines=[];let aa=num('pep-aa-dose');if(!nv('pep-aa-dose').value.trim()||!(aa>=0&&aa<=20)){lines.push(...summaryLines);lines.push('<p class="note">Введите назначенную суточную дозу аминокислот (г/кг/сут). Без неё объёмы ПЭП не вычисляются.</p>');pepOut.innerHTML=lines.join('');nv('pep-details').textContent='Клиническую потребность в аминокислотах калькулятор не назначает автоматически.';return;}
+const aaTarget=w*aa, entProtein=entgrams*chosen[3]/100;
+const aaG=ratio===0?0:Math.max(0,aaTarget-entProtein);
+const proteinReport=`<div class="pep-protein-summary"><div class="pep-protein-title">Белковое обеспечение · сутки</div><div>Цель: <b>${formatN(aaTarget)} г</b></div><div>Белок ЭП: <b>${formatN(entProtein)} г</b> <small>(${formatN(chosen[3])} г/100 г корма)</small></div><div>АА ПЭП (расчёт): <b>${formatN(aaG)} г</b></div><div class="pep-protein-caveat">${ratio===0&&entProtein<aaTarget?"Дефицит относительно выбранной цели: "+formatN(aaTarget-entProtein)+" г; ПЭП отключено. ":""}Белок ЭП и внутривенные АА сопоставлены ориентировочно. Усвояемость и аминокислотный состав не учтены.</div></div>`;
+const aaV=aaG/(num('pep-aa')/100), aaK=aaG*4, nonProtein=pn-aaK; if(nonProtein<-1e-8){pepOut.innerHTML=proteinReport+summaryLines.join('')+'<p class="note">Назначенные аминокислоты превышают энергетическую долю ПЭП. Уменьшите дозу или пересмотрите цель с ветеринарным врачом.</p>';return;}const lipid=LIPIDS[nv('pep-lipid').value], lipidEnergy=nonProtein*num('pep-fat')/100, glEnergy=nonProtein-lipidEnergy, lipidV=lipidEnergy/lipid.density, glG=glEnergy/3.4, glV=glG/(num('pep-dex')/100), totalV=aaV+lipidV+glV, hours=num('pep-hours'),gir=glG*1000/w/(hours*60), lipG=lipidV*lipid.lipid;
+// Объёмно-взвешенная оценка из осмолярностей ИСХОДНЫХ растворов, мОсм/л.
+// Аминовен: Fresenius Kabi; глюкоза: SmPC (декстроза в пересчёте на безводную);
+// SMOFlipid 20%: 270 мОсм/л (US PI; НЕ 380 мОсм/кг воды);
+// Lipofundin 10/20%: B.Braun 345/380 мОсм/л.
+// Предполагается аддитивность объёмов; взаимодействия и другие добавки не учтены.
+const AA_OSM={5:495,10:990,15:1505};
+const GL_OSM={5:278,10:555,20:1110,40:2220};
+const LIP_OSM={smof20:270,lipo20:380,lipo10:345};
+const osmolarity=totalV>0?(aaV*AA_OSM[num('pep-aa')]+glV*GL_OSM[num('pep-dex')]+lipidV*LIP_OSM[nv('pep-lipid').value])/totalV:NaN;
+if(totalV>0){
+ lines.push(pepCombinedAssembly(aaV,lipidV,glV,hours,nv('pep-lipid').value,osmolarity));
+ if(aaG<=1e-9)safetyLines.push('<p class="pep-safety-note">Аминовен: 0 мл. Это не трёхкомпонентная смесь. Проверьте белковую цель и состав.</p>');
+ if(glG<=1e-9)safetyLines.push('<p class="pep-safety-note">Глюкоза: 0 мл. Проверьте энергетическое распределение.</p>');
+ if(lipG<=1e-9)safetyLines.push('<p class="pep-safety-note">Липиды: 0 мл. Проверьте энергетическое распределение.</p>');
+ safetyLines.push(`<div class="pep-safety-metrics"><div>Глюкоза <b>${formatN(gir)} мг/кг/мин</b></div><div>Липиды <b>${formatN(lipG/w)} г/кг/сут</b></div></div>`);
+ if(gir>4+1e-9)safetyLines.push('<p class="pep-safety-warning">⚠ Глюкоза >4 мг/кг/мин: пересмотреть назначение; контроль гликемии.</p>');
+ if(lipG/w>2+1e-9)safetyLines.push('<p class="pep-safety-warning">⚠ Липиды >2 г/кг/сут: пересмотреть назначение; контроль триглицеридов.</p>');
+ safetyLines.push('<p class="pep-safety-note">Осмолярность оценочная. Совместимость, стабильность и возможность периферического введения не подтверждены.</p>');
+}
+// Порядок: набор, корм, белок, калории, затем глюкоза и липиды.
+lines.push(...summaryLines.slice(3),proteinReport,...summaryLines.slice(0,3),...safetyLines);pepOut.innerHTML=lines.join('');nv('pep-details').textContent=`Энергия ПЭП = ${formatN(target)} × ${ratio}/100 = ${formatN(pn)} ккал; Цель аминокислот/белка = масса × назначение = ${formatN(aaTarget)} г; белок ЭП = ${formatN(entgrams)} г корма × ${formatN(chosen[3])}/100 = ${formatN(entProtein)} г; парентеральные АА = max(0, цель − белок ЭП) = ${formatN(aaG)} г (ориентировочно); AA энергия = г × 4 = ${formatN(aaK)} ккал; небелковая энергия = ${formatN(pn)} − ${formatN(aaK)} = ${formatN(nonProtein)} ккал; липиды = ${formatN(lipidEnergy)} ккал / ${lipid.density} ккал/мл; глюкоза = ${formatN(glEnergy)} ккал / 3,4 ккал/г, затем разделить на концентрацию г/мл. GIR = масса глюкозы (мг) / (масса кг × время мин). Осмолярность (объёмно-взвешенная оценка) = (V Аминовена × O Аминовена + V глюкозы × O глюкозы + V липидной эмульсии × O эмульсии) / общий объём = ${formatN(osmolarity)} мОсм/л. Исходные величины, мОсм/л: Аминовен 5/10/15% — 495/990/1505; глюкоза 5/10/20/40% — 278/555/1110/2220; СМОФлипид 20% — 270; Липофундин 10/20% — 345/380. Предполагается аддитивность объёмов; электролиты, витамины и другие добавки не учтены. Не измерение готовой смеси и не подтверждение её совместимости или периферического доступа. Источники: Fresenius Kabi Aminoven и SMOFlipid US PI (2025), B. Braun Lipofundin SmPC, glucose SmPC.`;
+}
+function updatePepFoods(){const kind=nv('pep-kind').value,prev=nv('pep-food').value;nv('pep-food').replaceChildren(...NFOODS[kind].map(([id,name])=>{const o=document.createElement('option');o.value=id;o.textContent='Farmina Vet Life '+name;return o;}));if(NFOODS[kind].some(x=>x[0]===prev))nv('pep-food').value=prev;}
+updateFoods();updatePepFoods();
+['nut-weight','nut-goal','nut-interval','nut-food'].forEach(id=>nv(id).addEventListener('input',drawNutrition));
+nv('nut-kind').addEventListener('change',()=>{updateFoods();drawNutrition();});
+['pep-weight','pep-goal','pep-interval','pep-food','pep-mode','pep-ratio','pep-aa','pep-aa-dose','pep-dex','pep-lipid','pep-fat','pep-hours'].forEach(id=>nv(id).addEventListener('input',drawPep));
+nv('pep-kind').addEventListener('change',()=>{updatePepFoods();drawPep();});
+const aaHelpBtn=nv('aa-help-toggle'),aaHelp=nv('aa-help');aaHelpBtn.addEventListener('click',()=>{aaHelp.hidden=!aaHelp.hidden;aaHelpBtn.setAttribute('aria-expanded',String(!aaHelp.hidden));});
+const fatHelpBtn=nv('fat-help-toggle'),fatHelp=nv('fat-help');fatHelpBtn.addEventListener('click',()=>{fatHelp.hidden=!fatHelp.hidden;fatHelpBtn.setAttribute('aria-expanded',String(!fatHelp.hidden));});
+drawNutrition();drawPep();
+</script><script id="potassium-formulas">
+const Potassium = (() => {
+  const bands = [
+    ['< 2,0', .50, .50], ['2,0–2,5', .30, .40], ['2,6–3,0', .20, .25],
+    ['3,1–3,5', .10, .15], ['> 3,5', .05, .05]
+  ];
+  function number(raw, label, allowZero = false) {
+    const value = String(raw).trim().replace(',', '.');
+    const n = Number(value);
+    if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(value) || !Number.isFinite(n) || (!allowZero && n === 0))
+      throw Error('Проверьте поле «' + label + '».');
+    return n;
+  }
+  const icuBands = [
+    ['< 2,0', .50, .50], ['2,0 ≤ K < 2,5', .40, .40], ['2,5 ≤ K < 3,0', .30, .30],
+    ['3,0 ≤ K ≤ 3,5', .20, .20], ['> 3,5', .10, .10]
+  ];
+  function guideline(k, protocol) {
+    if (protocol === 'icu') {
+      const index = [2, 2.5, 3].findIndex(bound => k < bound);
+      return [icuBands[index >= 0 ? index : (k <= 3.5 ? 3 : 4)]];
+    }
+    if (k < 2) return [bands[0]];
+    if (k <= 2.5) return [bands[1]];
+    if (k < 2.6) return bands.slice(1,3);
+    if (k <= 3) return [bands[2]];
+    if (k < 3.1) return bands.slice(2,4);
+    return [bands[k <= 3.5 ? 3 : 4]];
+  }
+  const stock = percent => percent * 10 / 74.55;
+  const hundredths = value => Math.round(value*100)/100;
+  function requirement(m,dose,hours,percent) {
+    const c=stock(percent);
+    const amount=m*dose*hours;
+    const volume=amount/c;
+    if (![m,dose,hours,c,amount,volume].every(x=>Number.isFinite(x) && x>0))
+      throw Error('Проверьте массу, дозировку, концентрацию и время.');
+    return {amount,volume,c};
+  }
+  function prepare(need,p) {
+    if (![1,2,3,4].includes(p.ratio)) throw Error('Выберите разведение.');
+    const vk=hundredths(need.volume);
+    const vn=hundredths(need.volume*p.ratio);
+    const v=hundredths(vk+vn);
+    const amount=vk*need.c;
+    const idealRate=need.volume*(1+p.ratio)/p.hours;
+    let q=hundredths(idealRate);
+    // Only correct an overshoot introduced by rounding an otherwise feasible plan.
+    // A genuinely incompatible dose or fluid limit remains visible in the audit.
+    const potassiumBudget=.5*p.m-p.extra;
+    const fluidBudget=p.maxFlow-p.parallel;
+    if (p.m*p.target<=potassiumBudget && amount*q/v>potassiumBudget)
+      q=Math.floor(potassiumBudget*v/amount*100)/100;
+    if (idealRate<=fluidBudget && q>fluidBudget) q=Math.floor(fluidBudget*100)/100;
+    if (vk<=0 || vn<=0 || q<=0)
+      throw Error('При точности 0,01 мл и 0,01 мл/ч приготовить или ввести эту смесь невозможно.');
+    const stockOsm=p.stockOsm??need.c*2000;
+    const salineOsm=p.salineOsm??308;
+    const hourly=amount*q/v;
+    const r={vk,vn,v,q,idealRate,amount,hourly,dose:hourly/p.m,time:v/q,fluid:q/p.m,
+      concentration:amount*1000/v,osmolarity:(stockOsm*vk+salineOsm*vn)/v};
+    if (!Object.values(r).every(Number.isFinite)) throw Error('Расчёт выходит за числовой диапазон.');
+    return r;
+  }
+  function audit(r,p) {
+    const total=(r.hourly+p.extra)/p.m;
+    const flow=r.q+p.parallel;
+    const errors=[], warnings=[], exceeded=new Set();
+    function limit(key,value,max,description,units) {
+      if (max===null) errors.push('Задайте лимит '+description+' для ЦВК.');
+      else if (value>max) {
+        exceeded.add(key);
+        errors.push('Превышен лимит '+description+' ('+fmt(max,6)+' '+units+').');
+      }
+    }
+    limit('dose',total,.5,'суммарной дозы','ммоль/кг/ч');
+    limit('concentration',r.concentration,p.limit,'концентрации','ммоль/л');
+    limit('osmolarity',r.osmolarity,p.osmLimit,'осмолярности','мОсм/л');
+    limit('flow',flow,p.maxFlow,'жидкости','мл/ч');
+    if (p.target+p.extra/p.m>.5 && !exceeded.has('dose')) {
+      exceeded.add('dose');
+      errors.push('Целевая суммарная доза превышает 0,50 ммоль/кг/ч.');
+    }
+    if (total===.5) warnings.push('Достигнута предельная суммарная доза.');
+    if (p.k>p.upper) errors.push('Калий крови выше лабораторного референса.');
+    if (p.k>3.5 && (!p.maintenance || !Number.isFinite(p.upper)))
+      errors.push('Для поддерживающего введения нужны показания и верхний референс.');
+    if (p.renal==='Олигурия' || p.renal==='Анурия') errors.push(p.renal+' — требуется индивидуальная оценка.');
+    const bands=guideline(p.k,p.protocol);
+    if (bands.length===2) warnings.push('Значение между интервалами AAHA. Дозу выбирает врач.');
+    else {
+      const [,lo,hi]=bands[0];
+      const outside=value=>value<lo || value>hi;
+      // Ignore only arithmetic rounding invisible at the displayed dose precision.
+      const displayed=value=>Number(value.toFixed(3));
+      if (outside(p.target) || outside(displayed(r.dose)))
+        warnings.push('Доза инфузии вне ориентира выбранного протокола.');
+      if (p.extra>0 && (outside(p.target+p.extra/p.m) || outside(displayed(total))))
+        warnings.push('Суммарная доза вне ориентира выбранного протокола.');
+    }
+    return {total,flow,errors,warnings,exceeded};
+  }
+  function fmt(n,digits=2){return n.toLocaleString('ru-RU',{maximumFractionDigits:digits});}
+  return {bands,icuBands,number,guideline,stock,requirement,prepare,audit,fmt};
+})();
+</script>
+<script>
+(() => {
+  const K=Potassium, f=K.fmt, el=id=>document.getElementById('k-'+id);
+  const val=id=>el(id).value;
+  const number=(id,allowZero=false)=>K.number(val(id),el(id).labels[0].textContent,allowZero);
+  const optional=id=>val(id).trim()===''?null:number(id);
+  const doseUnit=' ммоль/кг/ч';
+  const doseLabel=n=>n.toFixed(2).replace('.',',');
+  const bandText=b=>b[1]===b[2]?doseLabel(b[1]):doseLabel(b[1])+'–'+doseLabel(b[2]);
+  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const table=(name,bands)=>'<tr><th>K крови, ммоль/л</th><th>'+name+', ммоль/кг/ч</th></tr>'+bands.map(b=>'<tr><td>'+esc(b[0])+'</td><td>'+bandText(b)+'</td></tr>').join('');
+  const referenceWeights=[1,2,3,3.5,4,5,6,7,8,9,10,15,20,25,30,35,40,45,50];
+  const referenceRows=[
+    ['> 3,5',[0.2,0.4,0.6,0.7,0.7,0.9,1.1,1.3,1.5,1.7,1.9,2.8,3.7,4.7,5.6,7,7,8,9]],
+    ['3,0–3,5',[0.4,0.7,1.1,1.3,1.5,1.9,2.2,2.6,3,3.4,3.7,5.6,7,9,11,13,15,17,19]],
+    ['2,5–2,9',[0.6,1.1,1.7,2,2.2,2.8,3.4,3.9,4.5,5,5.6,8,11,14,17,20,22,25,28]],
+    ['2,0–2,4',[0.7,1.5,2.2,2.6,3,3.7,4.5,5.2,6,6.7,7.5,11,15,19,22,26,30,34,37]],
+    ['< 2,0',[0.9,1.9,2.8,3.3,3.7,4.7,5.6,6.5,7.5,8,9,14,19,23,28,33,37,42,47]]
+  ];
+  options(el('table-weight'),referenceWeights.map(value=>({value,label:f(value)+' кг'})),1);
+  function renderReferenceTable() {
+    const index=referenceWeights.indexOf(Number(val('table-weight')));
+    el('icu-table').innerHTML='<tr><th scope="col">Калий крови<br>ммоль/л</th><th scope="col">Доза<br>ммоль/кг/ч</th><th scope="col">KCl 4%<br>мл/ч</th></tr>'+
+      referenceRows.map(([band,values],row)=>'<tr><th scope="row">'+esc(band)+'</th><td>'+doseLabel(K.icuBands[K.icuBands.length-1-row][1])+'</td><td>'+f(values[index],1)+'</td></tr>').join('');
+  }
+  el('table-weight').addEventListener('change',renderReferenceTable);
+  renderReferenceTable();
+  el('table').innerHTML=table('AAHA',K.bands);
+  el('stocks').textContent=[4,7.5,10].map(p=>'KCl '+f(p)+'% — '+f(K.stock(p),5)+' ммоль/мл').join(' · ');
+  let protocol='icu', ratio=1, copy='';
+  const frac=(a,b)=>'<span class="kfrac"><span>'+a+'</span><span>'+b+'</span></span>';
+  function duration(hours) {
+    const seconds=Math.round(hours*3600);
+    const h=Math.floor(seconds/3600), m=Math.floor(seconds%3600/60), s=seconds%60;
+    return h+' ч '+m+' мин'+(s?' '+s+' с':'');
+  }
+  function render(change='') {
+    copy='';
+    el('copy').disabled=true;
+    el('feedback').textContent='';
+    el('messages').replaceChildren();
+    el('needed').textContent='—';el('amount').textContent='';
+    el('period').textContent='За '+val('hours')+' ч';
+    el('result').textContent='Введите массу пациента, калий крови и дозу.';
+    el('work').textContent='Заполните исходные данные.';
+    const central=val('access')==='ЦВК', protocolName=el(protocol).textContent;
+    el('dose-source').textContent=protocol==='icu'?'По локальной таблице отделения „Стартовая скорость инфузии 4% KCl“ (Павлюченко А. Ю.).':'По рекомендациям AAHA 2024, раздел 5, таблица 11.';
+    for(const id of ['limit','osm-limit']) el(id).parentElement.hidden=!central;
+    if(change==='k-percent') el('stock-osm').value='';
+    const k=Number(val('k').replace(',','.')), bands=K.guideline(k,protocol);
+    if(change==='k-k') el('maintenance').checked=false;
+    el('maintenance').parentElement.hidden=!(k>3.5);
+    const maintenance=el('maintenance').checked;
+    const guide=bands.map(b=>bandText(b)+doseUnit+' (K '+b[0]+' ммоль/л)').join(' / ');
+    el('guide').hidden=!(k>0 && Number.isFinite(k));
+    el('guide').textContent=protocolName+' · '+guide+(bands.length>1?' · Выберите дозу вручную.':'');
+    if (['k-k','protocol','k-maintenance'].includes(change))
+      el('target').value=k>0 && bands.length===1 && (k<=3.5 || maintenance)?bands[0][1].toFixed(2):'';
+    if (!val('m').trim() && !val('k').trim()) return;
+    try {
+      const p={m:number('m'),k:number('k'),percent:number('percent'),hours:number('hours'),protocol,ratio,maintenance};
+      p.upper=optional('upper')??Infinity;
+      if(!val('target') && k>p.upper) throw Error('Калий крови выше лабораторного референса.');
+      p.target=number('target');
+      const need=K.requirement(p.m,p.target,p.hours,p.percent);
+      el('needed').textContent=f(need.volume)+' мл';
+      el('amount').textContent=f(need.amount,4)+' ммоль калия · KCl '+f(p.percent)+'%';
+      if((optional('low')??0)>=p.upper) throw Error('Проверьте границы лабораторного интервала.');
+      Object.assign(p,{extra:number('extra',true),parallel:number('parallel',true),maxFlow:optional('maxFlow')??Infinity,
+        limit:central?optional('limit'):60,osmLimit:central?optional('osm-limit'):600,renal:val('renal'),
+        stockOsm:optional('stock-osm'),salineOsm:optional('saline-osm')});
+      const repeat=optional('repeat'), r=K.prepare(need,p), a=K.audit(r,p);
+      const bad=key=>a.exceeded.has(key);
+      const stats=[
+        ['Общий объём смеси',f(r.v)+' мл'],
+        ['Фактическая доза',f(r.dose,3)+doseUnit,r.dose>.5],
+        ['Фактическое время',duration(r.time)],
+        ['Концентрация смеси',f(r.concentration,1)+' ммоль/л',bad('concentration')],
+        ['Расчётная осмолярность',f(r.osmolarity,1)+' мОсм/л',bad('osmolarity')],
+        ['Жидкостная нагрузка',f(r.fluid)+' мл/кг/ч',r.q>p.maxFlow]
+      ];
+      if(p.extra || bad('dose')) stats.push(['Суммарная доза',f(a.total,3)+doseUnit,bad('dose')]);
+      if(p.parallel || bad('flow')) stats.push(['Суммарная нагрузка',f(a.flow)+' мл/ч · '+f(a.flow/p.m)+' мл/кг/ч',bad('flow')]);
+      const volumes=[['Хлорид калия',r.vk],['NaCl 0,9%',r.vn]];
+      el('result').innerHTML=volumes.map(([name,value])=>'<div class="volume-row"><span>'+name+'</span><strong>'+f(value)+' <small>мл</small></strong></div>').join('')+
+        '<div class="kbar"><i style="width:'+100*r.vk/r.v+'%"></i></div>'+
+        '<div class="volume-row"><span>Скорость инфузии</span><strong'+(r.q>p.maxFlow?' class="kerror"':'')+'>'+f(r.q)+' <small>мл/ч</small></strong></div>'+
+        '<div class="kstats">'+stats.map(([name,value,exceeded])=>'<div><span>'+name+'</span><b'+(exceeded?' class="kerror"':'')+'>'+value+'</b></div>').join('')+'</div>';
+      const limits='Рекомендуемая осмолярность '+(p.osmLimit===null?'не задана':'не более '+f(p.osmLimit,6)+' мОсм/л')+
+        ' · Максимальная концентрация '+(p.limit===null?'не задана':'не более '+f(p.limit,6)+' ммоль/л')+'.';
+      const errors=a.errors.filter(s=>!s.startsWith('Превышен лимит концентрации (') && !s.startsWith('Превышен лимит осмолярности ('));
+      const messages=[['k-limits',limits],...errors.map(s=>['kerror',s]),...a.warnings.map(s=>['kwarn',s])];
+      if (!a.errors.length && !a.warnings.length) messages.push(['kgood','Математические проверки пройдены']);
+      el('messages').innerHTML=messages.map(([cls,msg])=>'<p class="'+cls+'">'+esc(msg)+'</p>').join('');
+      el('work').innerHTML=[
+        'C = '+frac(f(p.percent)+' × 10','74,55')+' = '+f(need.c,6)+' ммоль/мл',
+        'K = '+f(p.m)+' × '+f(p.target)+' × '+p.hours+' = '+f(need.amount,5)+' ммоль',
+        'V KCl = '+frac(f(need.amount,5),f(need.c,6))+' ≈ '+f(need.volume,5)+' мл',
+        'V NaCl = '+f(need.volume,5)+' × '+ratio+' ≈ '+f(r.vn)+' мл',
+        'Q = '+frac(f(need.volume,5)+' × (1 + '+ratio+')',p.hours)+' ≈ '+f(r.idealRate,5)+' мл/ч; после округления '+f(r.q)+' мл/ч',
+        'После набора V = '+f(r.vk)+' + '+f(r.vn)+' = '+f(r.v)+' мл',
+        'C смеси = '+frac(f(r.vk)+' × '+f(need.c,6)+' × 1000',f(r.v))+' ≈ '+f(r.concentration,1)+' ммоль/л',
+        'Osm до округления = '+frac(f(p.stockOsm??need.c*2000,4)+' + '+f(p.salineOsm??308)+' × '+ratio,1+ratio)+' ≈ '+f(((p.stockOsm??need.c*2000)+(p.salineOsm??308)*ratio)/(1+ratio),1)+' мОсм/л',
+        'Osm после набора = '+frac(f(p.stockOsm??need.c*2000,4)+' × '+f(r.vk)+' + '+f(p.salineOsm??308)+' × '+f(r.vn),f(r.v))+' ≈ '+f(r.osmolarity,1)+' мОсм/л',
+        'D факт = '+frac(f(r.amount,5)+' × '+f(r.q),f(r.v)+' × '+f(p.m))+' ≈ '+f(r.dose,3)+doseUnit,
+        'T факт = '+frac(f(r.v),f(r.q))+' ≈ '+duration(r.time),
+        'F = '+frac(f(r.q),f(p.m))+' ≈ '+f(r.fluid)+' мл/кг/ч'
+      ].map(s=>'<p>'+s+'</p>').join('');
+      const heading=a.exceeded.size?'ПРЕВЫШЕНИЕ ЛИМИТОВ — НЕ ДЛЯ НАЗНАЧЕНИЯ':
+        a.errors.length?'ОГРАНИЧЕНИЯ НЕ ПОДТВЕРЖДЕНЫ — НЕ ДЛЯ НАЗНАЧЕНИЯ':'Математический расчёт коррекции гипокалиемии';
+      copy=[heading,...a.errors,'Протокол: '+protocolName,'Масса: '+val('m')+' кг · калий крови: '+val('k')+' ммоль/л',
+        'Целевая доза: '+f(p.target)+doseUnit+' · период: '+p.hours+' ч',
+        'Потребность в KCl '+f(p.percent)+'%: '+f(need.volume)+' мл ('+f(need.amount,4)+' ммоль)',
+        'Доступ: '+val('access')+' · разведение KCl : NaCl — 1:'+ratio,
+        ...volumes.map(([label,v])=>label+' — '+f(v)+' мл'),'Скорость инфузии — '+f(r.q)+' мл/ч',
+        ...stats.map(([label,value])=>label+' — '+value),'Другие источники калия: '+f(p.extra)+' ммоль/ч · параллельные инфузии: '+f(p.parallel)+' мл/ч',
+        'Ориентир: '+guide,
+        ...(p.stockOsm!==null?['KCl по маркировке: '+f(p.stockOsm)+' мОсм/л']:[]),
+        ...(p.salineOsm!==null?['NaCl по маркировке: '+f(p.salineOsm)+' мОсм/л']:[]),
+        ...(repeat?['Повторный контроль через '+f(repeat)+' ч']:[]),...a.warnings].join('\n');
+      el('copy').disabled=false;
+    } catch(error) {
+      const message=document.createElement('p');
+      message.className='kerror';message.textContent=error.message;el('messages').replaceChildren(message);
+    }
+  }
+  for(const id of ['icu','aaha']) el(id).onclick=()=>{
+    if(protocol===id) return;
+    protocol=id;
+    for(const key of ['icu','aaha']) el(key).setAttribute('aria-pressed',key===protocol);
+    render('protocol');
+  };
+  const buttons=el('ratios').querySelectorAll('button');
+  for(const button of buttons) button.onclick=()=>{
+    ratio=Number(button.dataset.ratio);
+    for(const item of buttons) item.setAttribute('aria-pressed',item===button);
+    render();
+  };
+  document.getElementById('panel-k').oninput=e=>render(e.target.id);
+  el('copy').onclick=()=>{render();if(copy)copyText(copy,el('feedback'));};
+  render();
+})();
+</script><script>
+(()=>{const root=document.documentElement,button=document.getElementById('theme-toggle');function show(){const light=root.dataset.theme==='light';button.textContent=light?'☾ Тёмная':'☀ Светлая';button.setAttribute('aria-label',light?'Включить тёмную тему':'Включить светлую тему');button.setAttribute('aria-pressed',String(light));document.querySelector('meta[name="theme-color"]').content=light?'#eef1ef':'#11171b'}button.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('vet-calc-theme',root.dataset.theme)}catch(e){}show()});show()})();
+</script></body></html>
+
